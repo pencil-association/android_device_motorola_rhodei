@@ -7,11 +7,15 @@ on post-fs
     # Sensors
     chown system system /sys/class/touchscreen/primary/double_tap_enabled
     chown system system /sys/class/touchscreen/primary/double_tap_pressed
+    chown system system /sys/devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.0/touchscreen/primary/double_tap_enabled
+    chown system system /sys/devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.0/touchscreen/primary/double_tap_pressed
+    chmod 0660 /sys/devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.0/touchscreen/primary/double_tap_enabled
+    chmod 0660 /sys/devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.0/touchscreen/primary/double_tap_pressed
 
 # Linux 6.1 keeps every vendor module in /vendor/lib/modules.
 on fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
-        goodix_brl_mmi mmi_charger bq2597x_mmi_iio mmi_discrete_charger_class sgm4154x_charger bq2589x_charger mmi_discrete_charger qpnp_adaptive_charge tcpc_class tcpc_rt1711h tcpc_sgm7220 rt_pd_manager mmi_discrete_turbo_charger
+        leds_aw99703 sm5350_bl nova_0flash_mmi ili9882_mmi mmi_charger bq2597x_mmi_iio mmi_discrete_charger_class sgm4154x_charger bq2589x_charger mmi_discrete_charger qpnp_adaptive_charge tcpc_class tcpc_rt1711h tcpc_sgm7220 rt_pd_manager mmi_discrete_turbo_charger
 
 on charger
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules \

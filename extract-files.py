@@ -20,7 +20,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/motorola/rhodep',
+    'device/motorola/rhodei',
     'device/motorola/sm6375-common',
     'hardware/motorola',
     'hardware/qcom-caf/common/libqti-perfd-client',
@@ -63,14 +63,14 @@ blob_fixups: blob_fixups_user_type = {
     # rejected, leaving the CPU without thermal-engine mitigation. The kernel
     # names Moto's quiet thermistor zone quiet-therm, the name the QTI thermal
     # HAL looks up.
-    'vendor/etc/thermal-engine-rhodep.conf': blob_fixup()
+    'vendor/etc/thermal-engine-rhodei.conf': blob_fixup()
         .regex_replace(r'\bquiet_therm\b', 'quiet-therm')
         .regex_replace(r'\bcpu0\b', 'cpu-cluster0')
         .regex_replace(r'\bcpu6\b', 'cpu-cluster1'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'rhodep',
+    'rhodei',
     'motorola',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,

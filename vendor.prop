@@ -4,18 +4,23 @@ persist.vendor.audio.stereo_speaker.spin.enable=true
 
 # Camera
 persist.vendor.camera.physical.num=4
+vendor.camera.privapp.list=org.codeaurora.snapcam
+camera.disable_zsl_mode=1
+ro.camera.cfa.packagelist=com.motorola.coresettingsext,com.motorola.camera2,com.motorola.camera3,com.motorola.actions,org.lineageos.aperture
+vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.motorola.camera3,com.motorola.motocit,org.lineageos.aperture
+vendor.camera.aux.packagelist2=com.motorola.ccc,com.android.settings,org.lineageos.aperture
 
 # Display
-debug.sf.enable_hwc_vds=1
-ro.surface_flinger.has_wide_color_display=true
-ro.surface_flinger.wcg_composition_dataspace=143261696
-ro.vendor.display.foss=1
-vendor.display.disable_sdr_dimming=0
-vendor.display.enable_brightness_drm_prop=1
-vendor.display.foss.config=1
+debug.sf.supports_desired_transition_mode=1
+debug.sf.treat_170m_as_sRGB=1
+ro.surface_flinger.has_wide_color_display=false
+ro.surface_flinger.set_idle_timer_ms=250
 
 # Radio
 ro.vendor.radio.imei.sv=26
+persist.vendor.radio.jbims=1
+persist.vendor.vt.supported=1
+persist.vendor.sys.cnd.iwlan=1
 
 # Sensors
 ro.vendor.sensors.mot_ltv=true

@@ -60,22 +60,27 @@ PRODUCT_PACKAGES += \
 # Init
 PRODUCT_PACKAGES += \
     init.mmi.overlay.rc \
+    init.nfc.sec.rc \
     init.oem.fingerprint2.sh
 
-DEVICE_SKUS := b d
+DEVICE_SKUS := b d dn n
 
+# NFC is absent on b/d SKUs; mask it on those SKUs while leaving dn/n enabled.
 PRODUCT_COPY_FILES += \
-$(foreach DEVICE_SKU, $(DEVICE_SKUS), \
+$(foreach DEVICE_SKU, b d, \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_SKU)/unavail.android.hardware.nfc.hce.xml \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_SKU)/unavail.android.hardware.nfc.hcef.xml \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_SKU)/unavail.android.hardware.nfc.uicc.xml \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.nfc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_SKU)/unavail.android.hardware.nfc.xml)
 
+# Power
+$(call soong_config_set,qtipower,tap_to_wake_node,/sys/devices/platform/soc/4a80000.spi/spi_master/spi0/spi0.0/touchscreen/primary/double_tap_enabled)
+
 # Touch firmware for recovery, which loads the touch drivers before /vendor
 PRODUCT_COPY_FILES += \
-    $(foreach f,csot_goodix_cfg_group.bin goodix-csot-gt9916S-2201040d-61EA60E3-rhodep.bin \
-        goodix-tianma-gt9916S-2201040d-61EA66BC-rhodep.bin tianma_goodix_cfg_group.bin, \
-        vendor/motorola/rhodep/proprietary/vendor/firmware/$(f):$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/$(f))
+    vendor/motorola/rhodei/proprietary/vendor/firmware/ILITEK_FW:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/ILITEK_FW \
+    vendor/motorola/rhodei/proprietary/vendor/firmware/tm_novatek_ts_fw.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/tm_novatek_ts_fw.bin \
+    vendor/motorola/rhodei/proprietary/vendor/firmware/tm_novatek_ts_mp.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/tm_novatek_ts_mp.bin
 
 # Sensors
 PRODUCT_PACKAGES += \
@@ -90,4 +95,4 @@ $(call soong_config_set_bool,moto_sensors,udfps,false)
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
 # Inherit from vendor blobs
-$(call inherit-product, vendor/motorola/rhodep/rhodep-vendor.mk)
+$(call inherit-product, vendor/motorola/rhodei/rhodei-vendor.mk)

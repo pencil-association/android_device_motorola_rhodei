@@ -7,8 +7,8 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-# Inherit from rhodep device
-$(call inherit-product, device/motorola/rhodep/device.mk)
+# Inherit from rhodei device
+$(call inherit-product, device/motorola/rhodei/device.mk)
 
 # Inherit Halcyon configuration.
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
@@ -21,17 +21,17 @@ PRODUCT_NOT_DEBUGGABLE_IN_USERDEBUG :=
 PRODUCT_SYSTEM_PROPERTIES += persist.sys.usb.config=adb
 endif
 
-PRODUCT_NAME := halcyon_rhodep
-PRODUCT_DEVICE := rhodep
+PRODUCT_NAME := halcyon_rhodei
+PRODUCT_DEVICE := rhodei
 PRODUCT_MANUFACTURER := motorola
 PRODUCT_BRAND := motorola
-PRODUCT_MODEL := moto g82 5G
+PRODUCT_MODEL := moto g62 5G
 
 PRODUCT_GMS_CLIENTID_BASE := android-motorola
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="rhodep_g-user 13 T1SUS33.1-124-6-16 5406e-b418a2 release-keys" \
-    BuildFingerprint=motorola/rhodep_g/rhodep:13/T1SUS33.1-124-6-16/5406e-b418a2:user/release-keys \
-    DeviceProduct=rhodep_g
+    BuildDesc="rhodei_g-user 13 T1SSIS33.1-75-7-16 3686b-585454 release-keys" \
+    BuildFingerprint=motorola/rhodei_g/rhodei:13/T1SSIS33.1-75-7-16/3686b-585454:user/release-keys \
+    DeviceProduct=rhodei_g
 
 TARGET_BOOT_ANIMATION_RES := 1080
